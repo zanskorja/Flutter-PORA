@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/foundation.dart'
     show defaultTargetPlatform, TargetPlatform;
 
@@ -68,7 +66,8 @@ class _DemoScreenState extends State<DemoScreen> {
   }
 
   Future<void> _loadBatteryLevel() async {
-    if (!Platform.isAndroid && !Platform.isIOS) {
+    if (defaultTargetPlatform != TargetPlatform.android &&
+        defaultTargetPlatform != TargetPlatform.iOS) {
       setState(() => _battery = 'Unsupported platform');
       return;
     }
