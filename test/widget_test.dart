@@ -26,7 +26,61 @@ void main() {
     await tester.pumpWidget(const FlutterPlatformDemo());
     expect(find.textContaining('Platform:'), findsOneWidget);
   });
+
+  testWidgets('battery channel reports a missing native implementation', (
+    WidgetTester tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      const channel = MethodChannel('pora.platform/battery');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            channel,
+            (_) async => throw MissingPluginException(),
+          );
+      await tester.pumpWidget(const FlutterPlatformDemo());
+
+      await tester.ensureVisible(find.text('Read battery'));
+      await tester.tap(find.text('Read battery'));
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Battery level: Native implementation missing'),
+        findsOneWidget,
+      );
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('battery channel displays a platform exception', (
+    WidgetTester tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+    try {
+      const channel = MethodChannel('pora.platform/battery');
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            channel,
+            (_) async => throw PlatformException(
+              code: 'battery_unavailable',
+              message: 'Battery state unavailable',
+            ),
+          );
+      await tester.pumpWidget(const FlutterPlatformDemo());
+
+      await tester.ensureVisible(find.text('Read battery'));
+      await tester.tap(find.text('Read battery'));
+      await tester.pumpAndSettle();
+
+      expect(
         find.text(
           'Battery level: battery_unavailable: Battery state unavailable',
         ),
+        findsOneWidget,
+      );
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 }
