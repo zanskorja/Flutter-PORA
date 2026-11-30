@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="490" viewBox="0 0 1000 490">
+<defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0 L10 4 L0 8 Z" fill="#526b80"/></marker></defs>
+<rect width="1000" height="490" rx="16" fill="#fff"/>
+<g stroke="#526b80" stroke-width="2.5" fill="none" marker-end="url(#a)">
+<path d="M500 77 V94 H245 V113"/><path d="M500 77 V94 H755 V113"/>
+<path d="M755 183 V209 H265 V237"/><path d="M755 183 V237"/>
+<path d="M265 307 V330 H145 V358"/><path d="M735 307 V330 H615 V358"/>
+<path d="M385 397 H273"/><path d="M855 397 H743"/>
+</g>
+<g fill="#e9f2f9" stroke="#83a9c5" stroke-width="2">
+<rect x="380" y="17" width="240" height="60" rx="18"/>
+<rect x="80" y="113" width="330" height="70" rx="18"/><rect x="590" y="113" width="330" height="70" rx="18"/>
+<rect x="80" y="237" width="370" height="70" rx="18"/><rect x="550" y="237" width="370" height="70" rx="18"/>
+<rect x="20" y="358" width="250" height="78" rx="18"/><rect x="385" y="358" width="100" height="78" rx="18"/>
+<rect x="490" y="358" width="250" height="78" rx="18"/><rect x="855" y="358" width="120" height="78" rx="18"/>
+</g>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#172a39" font-size="22">
+<text x="500" y="55">Dart koda</text>
+<text x="245" y="141">Debug: Dart VM + JIT</text><text x="245" y="165" font-size="17">Prevajanje med izvajanjem</text>
+<text x="755" y="141">Profile / Release: AOT</text><text x="755" y="165" font-size="17">Prevajanje pred izvajanjem</text>
+<text x="265" y="265">Android</text><text x="265" y="289" font-size="17">Nativna strojna koda</text>
+<text x="735" y="265">iOS</text><text x="735" y="289" font-size="17">Nativna strojna koda</text>
+<text x="145" y="390">Gradle</text><text x="145" y="418">APK / AAB</text>
+<text x="435" y="390" font-size="16">Kotlin +</text><text x="435" y="412" font-size="16">Engine</text>
+<text x="615" y="390">Xcode</text><text x="615" y="418">.app / IPA</text>
+<text x="915" y="390" font-size="16">Swift +</text><text x="915" y="412" font-size="16">Engine</text>
+<text x="500" y="466" font-size="16" fill="#526b80">Spodnji del prikazuje gradnjo Profile / Release.</text>
+</g></svg>
